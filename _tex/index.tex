@@ -65,7 +65,6 @@
 
 
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -187,17 +186,11 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   pdftitle={From metawebs to dynamics: How food webs are built shapes how they behave},
-  pdfkeywords={\xmpquote{food webs}, \xmpquote{ecological
-networks}, \xmpquote{network reconstruction}, \xmpquote{network
-realisation}, \xmpquote{metawebs}, \xmpquote{dynamical
-modelling}, \xmpquote{extinction cascades}, \xmpquote{ecological model
-uncertainty}},
+  pdfkeywords={food webs, ecological networks, network
+reconstruction, network realisation, metawebs, dynamical
+modelling, extinction cascades, ecological model uncertainty},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -300,7 +293,7 @@ University of Leeds, Leeds, UK, LS2 9JT%
   \vskip 1em}
 \makeatother
 
-\date{2026-10-31}
+\date{2026-11-20}
 
 \usepackage[nolists,noheads,markers]{endfloat}
 
@@ -381,38 +374,38 @@ cascades, ecological model uncertainty
 
 Understanding how species loss propagates through ecological communities
 is a central challenge in ecology. The extinction of a species can have
-consequences that extend beyond the direct loss of that species, as the
-removal of ecological interactions can cause further species to decline
-or disappear. These secondary extinctions can generate cascading losses
-of biodiversity, alter community composition and disrupt ecosystem
-functioning. Predicting the consequences of species loss therefore
-requires understanding not only which species are initially threatened,
-but also how their removal affects the persistence of other species
-within the community. Food web models provide a framework for
-investigating these processes by representing feeding relationships
-among species and simulating the consequences of species removal. In
-this context, extinction robustness describes the capacity of a
-community to withstand species loss before substantial secondary
-extinctions occur (Curtsdotter et al., 2011).
+consequences that extend beyond the direct loss of that species,
+triggering cascading extinction events as the species dependent on it
+through ecological interactions may also decline or disappear. These
+secondary extinctions can generate cascading losses of biodiversity,
+alter community composition, and disrupt ecosystem functioning.
+Predicting the consequences of species loss therefore requires
+understanding not only which species are initially threatened, but also
+how their removal affects the persistence of other species within the
+community. Food web models provide a framework for investigating these
+processes by representing feeding relationships among species and
+simulating the consequences of species removal. In this context,
+extinction robustness describes the capacity of a community to withstand
+species loss before substantial secondary extinctions occur (Curtsdotter
+et al., 2011).
 
-Secondary extinction simulations generally involve two components: a
+Secondary extinction simulations generally involve two components. A
 primary extinction sequence, which determines the order in which species
 are initially removed, and secondary extinctions, which determines when
 the loss of a species or its interactions causes other species to become
-extinct. Primary extinction sequences can represent different ecological
-or environmental pressures, for example, the removal of species
-according to their abundance, traits or randomly. Secondary extinction
-rules then determine how the remaining community responds. In
-topological approaches, these rules are based on network structure where
-species are considered extinct when they lose the trophic connections
-required to persist, typically all of their resources. These approaches
-provide a tractable way to investigate how network structure influences
-extinction cascades, but they do not explicitly represent the population
-or indirect processes governing species persistence. In particular, they
-cannot account for changes in population biomass, rates of resource
-consumption, indirect interactions such as apparent or emerging
-competition, or the potential for species to persist despite changes in
-their interactions.
+extinct. Primary extinction sequences can represent different pressures,
+such as the the loss of species due to environmental stress or selective
+harvesting. Secondary extinction rules then determine how the remaining
+community responds. In topological approaches, these rules are based on
+network structure where species are considered extinct when they lose
+the trophic connections required to persist, typically all of their
+resources. These approaches provide a tractable way to investigate how
+network structure influences extinction cascades, but they do not
+explicitly represent the processes governing species persistence. In
+particular, they cannot account for changes in population biomass, rates
+of resource consumption, indirect interactions such as apparent or
+emerging competition, or the adaptive potential for species to persist
+despite changes in their interactions.
 
 Dynamic food web models provide an alternative by explicitly
 representing population and energetic processes. Rather than inferring
@@ -443,10 +436,11 @@ properties of empirical food webs providing a convenient means of
 generating networks for subsequent dynamic simulations. However, it is
 species-agnostic, whereby interactions are generated from generalised
 structural rules rather than from knowledge of the ecological
-relationships between particular species. Consequently, although
-niche-model networks can provide useful conceptual insight into how
-general properties of food web structure influence extinction dynamics,
-they do not necessarily represent the interactions occurring within any
+relationships between particular species {[}although see the
+probabilistic niche model REF{]}. Consequently, although niche-model
+networks can provide useful conceptual insight into how general
+properties of food web structure influence extinction dynamics, they do
+not necessarily represent the interactions occurring within any
 particular ecological community.
 
 Allometric trophic network models offer a step towards greater
@@ -470,55 +464,55 @@ alternative resources are available to particular consumers.
 The application of dynamic extinction models to networks retaining
 species-specific interaction identity remains limited, particularly in
 contemporary food web research {[}REF: review of species-specific
-dynamic food web applications{]}. This represents an important obstacle
-to moving from general conceptual predictions towards system-specific
-inference. If the objective is to predict how the loss of a particular
-species will affect the composition and functioning of a particular
-ecological community, then the model must represent the interactions
-that are possible between the species in that system. A dynamically
-realistic model supplied with a network that does not represent those
-relationships may produce mechanistically detailed predictions, but
-those predictions need not describe the ecological system of interest.
-The challenge is therefore to combine the population-level processes
-represented by dynamic models with food web structures that retain
-empirically grounded, species-specific interaction identity.
+dynamic food web applications, Yodiz?? the SA fish web one{]}. This
+represents an important obstacle to moving from general conceptual
+predictions towards system-specific inference. If the objective is to
+predict how the loss of a particular species will affect the composition
+and functioning of a particular ecological community, then the model
+must represent the interactions that are possible between the species in
+that system. A dynamically realistic model supplied with a network that
+does not represent those relationships may produce mechanistically
+detailed predictions, but those predictions need not describe the
+ecological system of interest. The challenge is therefore to combine the
+population-level processes represented by dynamic models with food web
+structures that retain empirically grounded, species-specific
+interaction identity.
 
 Empirical grounded metawebs offer an opportunity to address this
 challenge. By compiling potential trophic interactions among particular
 species from observations, published literature and trait-based
 inference, metawebs retain information about the identity of
 consumer--resource relationships that is absent from species-agnostic
-network generation approaches (Dunne, 2006). This is important for
+network generation approaches {[}REF{]}. This is important for
 extinction modelling because the loss of a species removes a particular
 set of ecological relationships, potentially affecting consumers in ways
 that depend on the identity and availability of their alternative
 resources. However, metawebs represent pools of potential interactions
-rather than necessarily realised community networks. Interactions may
-have been recorded or inferred across different locations, environmental
-conditions and periods, and therefore need not all occur simultaneously
-within a single ecological community (Strydom, Dunhill, et al., 2026).
-As a result, metawebs can be highly connected relative to realised food
-webs and may include interactions that are possible in principle but not
-realised under the ecological conditions of a particular system.
-Directly using an entire metaweb as the input to a population dynamic
-model therefore risks representing a community that does not correspond
-to a plausible realised ecological system.
+rather than structurally constrained, realised networks. Rather
+interactions may have been recorded or inferred across different
+locations, environmental conditions, and time, and therefore need not
+all occur simultaneously within a single ecological community (Strydom,
+Dunhill, et al., 2026). As a result, metawebs can be highly connected
+relative to realised food webs and may include interactions that are
+possible in principle but not realised under the ecological conditions
+of a particular system. Directly using an entire metaweb as the input to
+a population dynamic model therefore risks representing a community that
+does not correspond to assumption of a realised network.
 
-Translating empirical metawebs into networks suitable for dynamic
-modelling requires a means of distinguishing the pool of potential
-interactions from those likely to be realised within a particular
-community. Downsampling provides a promising approach by reducing the
-number of interactions while retaining the identity of the species
-involved {[}EG ROOPNARINE{]}. Rather than generating links from
-generalised structural rules, downsampling begins with an empirically
-constrained pool of potential interactions and selects a subset to
-represent a plausible community-level food web. This offers a way to
-retain species-specific trophic relationships while reducing the
-excessive connectivity of metawebs and avoiding the introduction of
-links between species for which no potential interaction is represented
-in the empirical interaction pool. In this way, downsampling provides a
-potential bridge between empirical interaction data and mechanistic
-dynamic modelling.
+Translating metawebs into networks suitable for dynamic modelling
+requires a means of distinguishing the pool of potential interactions
+from those likely to be realised within a particular community.
+Downsampling provides a promising approach by reducing the number of
+interactions while retaining the identity of the species involved {[}EG
+ROOPNARINE{]}. Rather than generating links from generalised structural
+rules, downsampling begins with an empirically constrained pool of
+potential interactions and selects a subset to represent a plausible
+community-level food web. This offers a way to retain species-specific
+trophic relationships while reducing the excessive connectivity of
+metawebs and avoiding the introduction of links between species for
+which no potential interaction is represented in the empirical
+interaction pool. In this way, downsampling provides a potential bridge
+between empirical interaction data and mechanistic dynamic modelling.
 
 However, the selection of interactions to remove or retain is not
 necessarily neutral. Different downsampling approaches embody different
@@ -567,7 +561,7 @@ extinction events, but interactions reconstructed from the fossil record
 are more appropriately understood as empirically constrained pools of
 potential trophic relationships than as complete representations of a
 single realised community (Dunhill et al., 2024; Fricke et al., 2022;
-Karapunar et al., 2026; Roopnarine, 2017; Roopnarine, 2006). Developing
+Karapunar et al., 2026; Roopnarine, 2006; Roopnarine, 2017). Developing
 approaches that translate these interaction pools into plausible,
 dynamically viable food webs could provide a means of moving beyond
 structural reconstructions towards mechanistic explanations of
@@ -591,18 +585,17 @@ extinction modelling while investigating the consequences of alternative
 assumptions about how potential interactions are realised. Specifically,
 we address four questions. First, how does downsampling approach
 influence network topology, and to what extent do these structural
-differences persist following dynamic burn-in? Second, does the
-difference between topological and dynamic estimates of extinction
-robustness generalise across alternative approaches to network
-construction and extinction scenarios? Third, do alternative network
-types retain similar relationships in inferred robustness under
-topological and dynamic extinction simulations, or does incorporating
-population dynamics reveal differences that are not apparent from
-topology alone? Fourth, how do alternative network construction
-approaches influence the retention and loss of individual species and
-trophic links during extinction simulations, and do topological and
-dynamic approaches differ in the identity of species and interactions
-that persist?
+differences persist following burn-in? Second, does the difference
+between topological and dynamic estimates of extinction robustness
+generalise across alternative approaches to network construction and
+extinction scenarios? Third, do alternative network types retain similar
+relationships in inferred robustness under topological and dynamic
+extinction simulations, or does incorporating population dynamics reveal
+differences that are not apparent from topology alone? Fourth, how do
+alternative network construction approaches influence the retention and
+loss of individual species and trophic links during extinction
+simulations, and do topological and dynamic approaches differ in the
+identity of species and interactions that persist?
 
 Rather than identifying a single optimal reconstruction method, we
 investigate the extent to which empirical interaction identity can be
@@ -628,46 +621,39 @@ uncertainty in ecological predictions.
 
 \subsection{Fossil data}\label{fossil-data}
 
-We used community data from seven locations spanning the
-Permian-Triassic mass extinction (PTME) event compiled by Karapunar et
-al. (2026). This dataset comprises community-level trophic data
-representing potentially interacting taxa across seven locations across
-the Permian-Triassic mass extinction (PTME; \textasciitilde250 Ma)
-event. Here we used the guild-level assemblages from the pre-extinction
-(Permian) time point along with the plankton and zooplankton data from
-the outputs of the EcoGEnIE models (Ward et al., 2018) also used in
-Karapunar et al. (2026). These represent distinct communities of
-potentially interacting guilds. We excluded the community from Russia
-because it contained no intermediate species and was therefore
-unsuitable for the subsequent extinction analyses as it would produce
-distinct results. The seven locations act as replicates to better
-determine if observed extinction patterns are driven by specific network
-structures (location) or if results are more generalisable. Detailed
-descriptions of the underlying community data, including trait
-assignment, their composition and spatial structure, are provided in
-Karapunar et al. (2026).
+We used community data compiled by Karapunar et al. (2026) for seven
+locations spanning the Permian-Triassic mass extinction (PTME;
+\textasciitilde250 Ma). For each location, we used guild-level
+assemblages from the pre-extinction (Permian) time point together with
+plankton and zooplankton data from the EcoGEnIE model outputs (Ward et
+al., 2018) used in Karapunar et al. (2026). These represent distinct
+communities of potentially interacting guilds. We excluded Russia
+because its community contained no intermediate species and was
+unsuitable for the subsequent extinction analyses. The six remaining
+locations (Dolomites, Greenland, Tibet, Türkiye, Meishan, and Kashmir)
+were treated as community-level replicates to assess whether extinction
+patterns depended on location. Detailed descriptions of the underlying
+community data, including trait assignment, composition, and spatial
+structure, are provided in Karapunar et al. (2026).
 
 \subsection{Network construction}\label{network-construction}
 
 Metawebs were constructed using the Paleo Food Web Inference Model
-(PFWIM; Shaw et al. (2024)). The PFWIM applies a set of mechanistic
-feasibility rules to consumer--resource pairs based on different trait
-classes. An interaction is deemed as being feasible only when all trait
-combinations satisfy the specified rules. These metawebs were
-subsequently downsampled to the specified target connectance (see
-Section~\ref{sec-downsample} for details on downsampling). Using the
-community data we also constructed networks using the allometric trophic
-network (ATN) model (Brose et al., 2006), which represents a realised
-but empirically grounded network. For the ATN species body masses were
-sampled independently from a truncated log-normal distribution
-constrained by species categorical body-size classifications.
-Interaction probabilities were generated by varying the feeding
-threshold between 0.01 and 0.12 and selecting the network whose
-connectance most closely matched a target connectance. Finally for each
-community we also constructed a niche model network (Williams \&
-Martinez, 2000) using the guild richness and target connectance as input
-parameters (see Section~\ref{sec-simulations} for details on
-parametrisation)
+(PFWIM; Shaw et al. (2024)). The PFWIM applies mechanistic feasibility
+rules to consumer--resource pairs based on trait classes; an interaction
+is feasible only when its trait combinations satisfy the specified
+rules. These metawebs were subsequently downsampled to the target
+connectance (see Section~\ref{sec-downsample}). Using the community
+data, we also constructed networks with the allometric trophic network
+(ATN) model (Brose et al., 2006), which represents an empirically
+grounded realised network. For the ATN, species body masses were sampled
+independently from a truncated log-normal distribution bounded by
+categorical body-size classes. We evaluated feeding thresholds from 0.01
+to 0.12 in increments of 0.01 and selected the network whose connectance
+most closely matched the target. Finally, for each community we
+constructed a niche-model network (Williams \& Martinez, 2000) using
+guild richness and target connectance as input parameters (see
+Section~\ref{sec-simulations} for details on parametrisation).
 
 \subsection{Downsampling approaches}\label{sec-downsample}
 
@@ -745,7 +731,7 @@ realised diets,
 \sigma_i' = \alpha \sigma_i
 \]
 
-where \(\alpha\) is acts as a scaling parameter.
+where \(\alpha\) acts as a scaling parameter.
 
 The probability of retaining an interaction between consumer \(i\) and
 resource \(j\) is then
@@ -837,35 +823,32 @@ that is ultimately only constrained by the number of links.
 
 \subsection{Simulations}\label{sec-simulations}
 
-For each empirical community, we generated 30 network replicates (\(n\)
-= 30 replicates \(\times\) 7 network types \(\times\) 6 locations). For
-each replicate a target connectance was independently sampled from a
-truncated normal distribution bounded between 0.05 and 0.15. This target
-connectance was used to determine the `degree of downsampling' of the
-metaweb for each downsampling approach as well as constraining the ATN
-and Niche networks. These represent the `creation' networks
+We generated 30 replicate sets, each containing seven network types, for
+each of the six communities (1,260 networks per community state in
+total). For each replicate set, we sampled one target connectance from a
+normal distribution with mean 0.15 and standard deviation 0.05,
+truncated to {[}0.05, 0.15{]}. This target was shared across communities
+and the paired pre- and post-extinction states. It determined the degree
+of metaweb downsampling and constrained the connectance of the ATN and
+niche-model networks. These were the ``creation'' networks.
 
-For the dynamic simulations body masses were assigned using the
-predator-prey body mass distribution where body mass (\(M_i\)) is
-assigned deterministically from the trophic level (\(TL\)) as follows
-\(M_{i} = Z^{TL_{i}-1}\), where \(Z\) represents the assumed constant
-predator--prey body-mass ratio, here set to 10. Note that even for the
-ATN networks we used this theoretical body size specification despite
-the network itself being constructed with empirical bodysizes. This is
-because we found that for networks which had empirically specified body
-sizes the community would almost completely collapse (see Supplementary
-Materials), which suggests the dynamic model itself is sensitive to this
-specification. Initial biomasses were drawn from a uniform distribution.
-These trait values were used to construct a series of alternative
-networks.
+For dynamical simulations, body masses were assigned deterministically
+from trophic level (\(TL\)) using the predator--prey body-mass
+relationship \(M_i = Z^{TL_i-1}\), where the assumed constant
+predator--prey body-mass ratio \(Z\) was set to 10. We used this
+theoretical body-mass specification for ATN networks even though their
+topology was constructed using sampled empirical body masses; using the
+sampled masses in the dynamics caused near-total community collapse (see
+Supplementary Materials). Initial biomasses were drawn from a uniform
+distribution on {[}0, 1) and matched by species between paired pre- and
+post-extinction communities.
 
-Each creation network was then parameterised using the default
-parameters (Delmas et al., 2017) and ran the model until we had stable
-biomass fluctuation or up to 5000 time steps. Species whose biomass
-declined below the survival threshold (\(10^{-12}\)) during this burn-in
-period were considered extinct and removed from the network. The
-surviving species and their interactions constituted the corresponding
-`realised' networks.
+Each creation network was parameterised using the default parameters
+(Delmas et al., 2017) and simulated for up to 5,000 time steps, stopping
+earlier if the steady-state criterion was met. Species with final
+biomass below the survival threshold (\(10^{-12}\)) were removed, as
+were species left without any trophic links. The surviving species and
+their interactions constituted the corresponding ``realised'' networks.
 
 For each `creation' and `realised' network we measured 32 network
 structural metrics (described in Table S1). These span a different
@@ -898,37 +881,84 @@ required to produce a 50\% reduction in total species richness
 extinction would `overshoot' the 50\% robustness was estimated by linear
 interpolation between extinction events.
 
+\subsubsection{Species- and link-level predictive
+skill}\label{species--and-link-level-predictive-skill}
+
+We compared each post-extinction realised network with pre-extinction
+networks sampled from the corresponding extinction trajectories at a
+matched species richness. For each paired network, the richness of the
+post-extinction realised network was the target; from each topological
+and dynamic extinction scenario on the pre-extinction realised network,
+we selected the network state with the closest richness (using the first
+state in the trajectory in the event of a tie). Comparisons used species
+identifiers rather than adjacency-matrix positions.
+
+We calculated the true skill statistic (TSS; sensitivity + specificity −
+1) separately for species and links. For species, presence in the
+post-extinction realised network was the reference positive class, and
+presence in the selected pre-extinction network was the prediction; the
+full pre-extinction species set defined the comparison universe. For
+links, we compared the presence or absence of each directed link among
+species shared by the two networks. TSS ranges from −1 to 1, with higher
+values indicating greater agreement. A score was recorded as missing
+when a required class was absent (or, for links, when fewer than two
+species were shared). Scores were summarised by network type, extinction
+type, scenario, and TSS component.
+
+\subsection{Statistical analyses}\label{statistical-analyses}
+
+For topology analyses, structural metrics were standardised before
+principal component analysis (PCA). Niche-model and ATN networks were
+projected as supplementary individuals. Burn-in displacement was the
+Euclidean distance between each network's creation and burn-in positions
+in the first three PCA dimensions. We modelled log(displacement + 0.01)
+as a function of network type, with community as a random intercept, and
+compared estimated marginal means using Sidak-adjusted contrasts. We
+also used partial redundancy analysis (RDA) on standardised structural
+metrics for creation-stage downsampled networks, with network type,
+change in connectance, and their interaction as predictors and community
+conditioned out. RDA significance was assessed using permutation tests
+(999 permutations).
+
+For robustness comparisons, we calculated the difference between
+topological and dynamic \(R_{50}\) for each network and scenario, then
+modelled this difference as a function of network type, extinction
+scenario, their interaction, and community. We used estimated marginal
+means with Sidak-adjusted pairwise contrasts. Network-type differences
+in \(R_{50}\) were also assessed within each community, extinction
+scenario, extinction type, and network stage using linear models and
+Tukey-adjusted pairwise comparisons. For analyses pooled across
+communities, we used linear mixed-effects models with community as a
+random intercept. To compare broader patterns in robustness, we
+standardised network-type estimated marginal means across
+community--scenario combinations, calculated Euclidean distances, and
+performed hierarchical clustering using Ward's \(D^2\) method.
+
 \subsection{Software}\label{software}
 
 Network construction and extinction simulations were run in Julia
-v1.12.6 (Bezanson et al., 2017), we used
+v1.12.6 (Bezanson et al., 2017). We used
 \texttt{EcologicalNetworksDynamics.jl} (Lajaaiti et al., 2025) for
-dynamic simulations, \texttt{PFIM.jl} {[}REF{]} for construction of
-metawebs, \texttt{FoodWebTools.jl} {[}REF{]} for network downsampling,
-and \texttt{Extinctions.jl} {[}REF{]} for extinctions and robustness
-calculations. Statistical analyses were run in R v4.5.2 (R Core Team,
-2024). All code can be found at \emph{TODO}
+dynamic simulations, \texttt{PFIM.jl} {[}REF{]} for metaweb
+construction, \texttt{FoodWebTools.jl} {[}REF{]} for network
+downsampling, and \texttt{Extinctions.jl} {[}REF{]} for extinction and
+robustness calculations. Statistical analyses were run in R v4.5.2 (R
+Core Team, 2024). All code can be found at \emph{TODO}.
 
 \section{Downsampling and burn-in alter network topology in
 method-dependent
 ways}\label{downsampling-and-burn-in-alter-network-topology-in-method-dependent-ways}
 
-Redundancy analysis (RDA), using permutation-based significance testing
-while accounting for community-level variation, revealed that
-downsampling approach significantly affected network topology, but that
-this effect depended on the magnitude of connectance reduction required
-to reach the target connectance (999 permutations; \(F_{7, 707}\) =
-112.8, \(p\) = 0.001; Figure~\ref{fig-downsample}, panel A). The type of
-network (\emph{i.e.,} downsampling approach) explained 31.8\% of total
-topology variation (adjusted \(R^2\) = 0.318), with community identity
-accounting for an additional 39.7\% of variation. The significant
-interaction between downsampling approach and connectance change
-(marginal test; \(F_{3, 707}\) = 18.90, \(p\) = 0.001) demonstrated that
-topology trajectories differed among downsampling methods depending on
-the degree of downsampling required. Thus, the extent to which network
-structure diverged from the original topology depended on both the
-severity of downsampling and the mechanism by which interactions were
-removed.
+Partial redundancy analysis (RDA), with community conditioned out,
+showed that network type, connectance change, and their interaction
+affected topology (999 permutations; \(F_{7, 707}\) = 129.9, \(p\) =
+0.001); Figure~\ref{fig-downsample}, panel A). The constrained network
+and connectance terms had an adjusted partial \(R^2\) of 0.330. In a
+reciprocal partial RDA, community identity had an adjusted partial
+\(R^2\) of 0.339. The marginal interaction between downsampling approach
+and connectance change was significant (\(F_{3, 707}\) = 21.3, \(p\) =
+0.001), indicating that topology trajectories differed among
+downsampling methods depending on the degree of downsampling required.
 
 \begin{figure}
 
@@ -953,19 +983,18 @@ We next asked whether these structurally distinct networks responded
 differently during the burn-in phase (Figure~\ref{fig-downsample}, panel
 B). Structural reorganisation was quantified as the Euclidean
 displacement between network positions before and after burn-in in the
-first three principal component dimensions, with location included as a
-random effect to account for the substantial variation among location.
-Burn-in displacement differed significantly among network types (\(F\) =
-62.0, \(p\) \textless{} 0.001). Metawebs underwent the greatest
-structural reorganisation, whereas ATN networks exhibited the smallest
-displacement. Among the downsampled networks, all but the randomly
-downsampled networks had a displacement similar to that of the Niche
-model (Figure S2), while all downsampled networks showed displacement
-distinct from the original metaweb. When looking at the loadings of the
-first two PC axes (Figure~\ref{fig-downsample}, panel C), the primary
-changes in structure were related to node-level measures and,
-unsurprisingly, the number of links. This is to be expected since there
-is no rewiring of links permitted in this system, and as such any
+first three principal component dimensions, with community included as a
+random effect. Burn-in displacement differed significantly among network
+types (\(F_{6, 1154}\) = 56.2, \(p\) \textless{} 0.001). Metawebs
+underwent the greatest structural reorganisation, whereas ATN networks
+exhibited the smallest displacement. Among the downsampled networks, all
+but the randomly downsampled networks had a displacement similar to that
+of the Niche model (Figure S2), while all downsampled networks showed
+displacement distinct from the original metaweb. When looking at the
+loadings of the first two PC axes (Figure~\ref{fig-downsample}, panel
+C), the primary changes in structure were related to node-level measures
+and, unsurprisingly, the number of links. This is to be expected since
+there is no rewiring of links permitted in this system, and as such any
 changes should be driven by the loss of nodes rather than a major
 reorganisation of network structure.
 
@@ -999,10 +1028,12 @@ dynamic extinction simulations previously demonstrated by Curtsdotter et
 al. (2011) generalise across alternative network reconstructions, we
 compared the difference in robustness (\(\Delta R_{50}\)) among network
 types for each extinction scenario while accounting for community-level
-variation. Network type significantly affected \(\Delta R_{50}\) across
-extinction scenarios (model summaries in Table S2), indicating that the
-magnitude of the difference between topological and dynamic robustness
-depended on network reconstruction.
+variation. Network type affected \(\Delta R_{50}\) (\(F_{6, 12525}\) =
+48.4, \(p\) \textless{} 0.001), and its effect varied among extinction
+scenarios (\(F_{54, 12525}\) = 10.4, \(p\) \textless{} 0.001; model
+summaries in Table S2), indicating that the magnitude of the difference
+between topological and dynamic robustness depended on network
+reconstruction.
 
 Despite these quantitative differences, the qualitative pattern
 identified by Curtsdotter et al. (2011) was largely maintained. Under
@@ -1203,7 +1234,7 @@ communities respond to environmental change.
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
 
-\protect\phantomsection\label{refs}
+\phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
 \bibitem[\citeproctext]{ref-bezansonJuliaFreshApproach2017}
 Bezanson, J., Edelman, A., Karpinski, S., \& Shah, V. (2017). Julia: {A
@@ -1239,11 +1270,6 @@ T. S., \& Beckerman, A. P. (2024). Extinction cascades, community
 collapse, and recovery across a {Mesozoic} hyperthermal event.
 \emph{Nature Communications}, \emph{15}(1), 8599.
 \url{https://doi.org/10.1038/s41467-024-53000-2}
-
-\bibitem[\citeproctext]{ref-dunneNetworkStructureFood2006a}
-Dunne, J. (2006). The network structure of food webs. In
-\emph{Ecological {Networks}: {Linking Structure} to {Dynamics} in {Food
-Webs}} (pp. 27--86).
 
 \bibitem[\citeproctext]{ref-frickeCollapseTerrestrialMammal2022}
 Fricke, E. C., Hsieh, C., Middleton, O., Gorczynski, D., Cappello, C.
@@ -1290,15 +1316,15 @@ R Core Team. (2024). \emph{R: {A Language} and {Environment} for
 {Statistical Computing}} {[}Computer software{]}. R Foundation for
 Statistical Computing. \url{https://www.r-project.org/}
 
-\bibitem[\citeproctext]{ref-roopnarineEcologicalModellingPaleocommunity2017}
-Roopnarine, P. D. (2017). Ecological {Modelling} of {Paleocommunity Food
-Webs}. In \emph{Conservation {Paleobiology}: {Using} the {Past} to
-{Manage} for the {Future}} (pp. 201--226). University of Chicago Press.
-
 \bibitem[\citeproctext]{ref-roopnarineExtinctionCascadesCatastrophe2006}
 Roopnarine, P. D. (2006). Extinction {Cascades} and {Catastrophe} in
 {Ancient Food Webs}. \emph{Paleobiology}, \emph{32}(1), 1--19.
 \url{https://www.jstor.org/stable/4096814}
+
+\bibitem[\citeproctext]{ref-roopnarineEcologicalModellingPaleocommunity2017}
+Roopnarine, P. D. (2017). Ecological {Modelling} of {Paleocommunity Food
+Webs}. In \emph{Conservation {Paleobiology}: {Using} the {Past} to
+{Manage} for the {Future}} (pp. 201--226). University of Chicago Press.
 
 \bibitem[\citeproctext]{ref-shawFrameworkReconstructingAncient2024}
 Shaw, J. O., Dunhill, A. M., Beckerman, A. P., Dunne, J. A., \& Hull, P.
