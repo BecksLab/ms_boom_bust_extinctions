@@ -222,7 +222,7 @@ p_contrast <-
 p_lollipop <-
   extinction_df %>%
   yeet(time_pnt == "realised") %>%
-  group_by(net_type, scenario, extincion_point, net_group) %>%
+  squad_up(net_type, scenario, extincion_point, net_group) %>%
   glow_up(net_group = assign_net_group(net_type)) %>%
   squad_up(scenario, extincion_point) %>%
   arrange(net_group, 
