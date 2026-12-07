@@ -280,4 +280,14 @@ tss %>%
              rows = vars(extinction_type)) +
   scale_fill_gradient(
     high = "#046A38",
-    low = minni_wheat)
+    low = minni_wheat) +
+  scale_y_discrete(labels = net_type_dict) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave(
+  "../figures/tss_rankings.png",
+  width = 5000,
+  height = 4000,
+  units = "px",
+  dpi = 500
+)
