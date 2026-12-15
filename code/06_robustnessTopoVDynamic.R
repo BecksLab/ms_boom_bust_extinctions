@@ -277,15 +277,16 @@ p_lollipop_collapsed <-
   slay(net_type) %>%
   disband() %>%
   ggplot(aes(x = net_type, 
-             y = value, 
-             colour = extinction)) +
-  geom_boxplot(outliers = FALSE) +
-  scale_colour_manual(values = extinction_pal,
+             y = value,
+             fill = extinction)) +
+  geom_boxplot(outliers = FALSE,
+               colour = minni_black) +
+  scale_fill_manual(values = extinction_pal,
                       labels = c("Dynamic", "Topological")) +
   scale_x_discrete(labels = net_type_dict) +
   labs(x = NULL,
        y = expression(Robustness~(R[50])),
-       colour = "Extinction scenario") +
+       fill = "Extinction scenario") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggsave(
