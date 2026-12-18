@@ -6,7 +6,7 @@ library(RColorBrewer)
 
 # for accents
 minni_silver <- "#9DAFBD"
-minni_black <-  "#010202"
+minni_black <-  "#334043"
 minni_wheat <-  "#F2E4C7"
 minni_tan   <-  "#5E4735"
 minni_white <-  "#D1D1D1"
@@ -94,19 +94,19 @@ col_df <-
 
 # General colour vibes
 col_pal <- c(
-  "iron_range_red"  = "#A6192E",
-  "harvest_gold"    = "#EAAA00",
-  "gold_metallic"   = "#A89968",
-  "forest_green"    = "#154734",
-  "minnesota_wheat" = "#DDCBA4",
-  "minnesota_sage"  = "#91A47A"
+  "iron_range_red"  = "#381E40",
+  "harvest_gold"    = "#5E53A6",
+  "gold_metallic"   = "#9DAFBD",
+  "forest_green"    = "#173D2B",
+  "minnesota_wheat" = "#D1D1D1",
+  "minnesota_sage"  = "#028540"
 )
 
 # extinction colours
 extinction_pal <- c(
-  "topo_realised"  = "#046A38", 
-  "dyn_realised"   = "#FFB81C",
-  "topo_creation"  = "#739675"
+  "topo_realised"  = "#028540", 
+  "dyn_realised"   = "#9DAFBD",
+  "topo_creation"  = "#91A47A"
 )
 
 
