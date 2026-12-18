@@ -406,7 +406,7 @@ rda_test_results <- bind_rows(
     rownames_to_column("term") %>%
     mutate(test = "by_axis")
 ) %>%
-  select(test, term, everything()) %>%
+  vibe_check(test, term, everything()) %>%
   mutate(permutations = n_permutations)
 
 write_csv(
