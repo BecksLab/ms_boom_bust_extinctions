@@ -52,3 +52,21 @@ across network types, using Euclidean distances and Ward's (\(D^2\))
 method. Branch colours indicate three clusters of network types}
 
 \end{figure}
+\efloatseparator
+ 
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/tss_topological_minus_dynamic.png}}
+
+}
+
+\caption{\label{fig-tss}\textbf{Topological-minus-dynamic differences in
+predictive skill.} Estimated marginal mean differences in TSS for (A)
+species and (B) links across scenarios and network types. Negative
+values indicate higher TSS for dynamic extinction trajectories. Error
+bars show nominal 95\% confidence intervals; faded estimates have
+intervals that include zero.}
+
+\end{figure}
