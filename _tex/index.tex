@@ -65,6 +65,7 @@
 
 
 \usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -186,11 +187,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   pdftitle={From metawebs to dynamics: How food webs are built shapes how they behave},
-  pdfkeywords={food webs, ecological networks, network
-reconstruction, network realisation, metawebs, dynamical
-modelling, extinction cascades, ecological model uncertainty},
+  pdfkeywords={\xmpquote{food webs}, \xmpquote{ecological
+networks}, \xmpquote{network reconstruction}, \xmpquote{network
+realisation}, \xmpquote{metawebs}, \xmpquote{dynamical
+modelling}, \xmpquote{extinction cascades}, \xmpquote{ecological model
+uncertainty}},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -293,7 +300,7 @@ University of Leeds, Leeds, UK, LS2 9JT%
   \vskip 1em}
 \makeatother
 
-\date{2026-11-20}
+\date{2026-12-18}
 
 \usepackage[nolists,noheads,markers]{endfloat}
 
@@ -384,10 +391,10 @@ understanding not only which species are initially threatened, but also
 how their removal affects the persistence of other species within the
 community. Food web models provide a framework for investigating these
 processes by representing feeding relationships among species and
-simulating the consequences of species removal. In this context,
-extinction robustness describes the capacity of a community to withstand
-species loss before substantial secondary extinctions occur (Curtsdotter
-et al., 2011).
+simulating the consequences of species removal. In this context, the
+robustness of a community describes the capacity of the system to
+withstand species loss before substantial secondary extinctions occur
+(Curtsdotter et al., 2011).
 
 Secondary extinction simulations generally involve two components. A
 primary extinction sequence, which determines the order in which species
@@ -428,38 +435,39 @@ Despite these advantages, secondary extinction research has relied
 predominantly on topological approaches {[}REF{]}. Furthermore, where
 dynamic models have been used to investigate general principles of food
 web robustness, network structure has commonly been generated using
-theoretical approaches such as the niche model (Williams \& Martinez,
-2000). The niche model generates plausible food web structures by
-arranging species along a continuous niche axis and assigning consumers
-a feeding range within that axis. It reproduces several characteristic
-properties of empirical food webs providing a convenient means of
-generating networks for subsequent dynamic simulations. However, it is
-species-agnostic, whereby interactions are generated from generalised
-structural rules rather than from knowledge of the ecological
-relationships between particular species {[}although see the
-probabilistic niche model REF{]}. Consequently, although niche-model
-networks can provide useful conceptual insight into how general
-properties of food web structure influence extinction dynamics, they do
-not necessarily represent the interactions occurring within any
+theoretical approaches such as the niche model (Curtsdotter et al.,
+2011). The niche model (Williams \& Martinez, 2000) generates plausible
+food web structures by arranging species along a continuous niche axis
+and assigning consumers a feeding range within that axis. It reproduces
+several characteristic properties of empirical food webs providing a
+convenient means of generating networks for subsequent dynamic
+simulations. However, it is species-agnostic, whereby interactions are
+generated from generalised structural rules rather than from knowledge
+of the ecological relationships between particular species {[}although
+see the probabilistic niche model REF{]}. Consequently, although
+niche-model networks can provide useful conceptual insight into how
+general properties of food web structure influence extinction dynamics,
+they do not necessarily represent the interactions occurring within any
 particular ecological community.
 
-Allometric trophic network models offer a step towards greater
-biological realism by incorporating consumer--resource body-size
-relationships and associated assumptions about feeding interactions
-(Brose et al., 2006; Petchey et al., 2008). However, body size is only
-one component of trophic feasibility. Species also differ in their
-feeding strategies, habitat requirements, functional morphology and
-other ecological characteristics that constrain which interactions are
-possible {[}REF{]}. Networks generated primarily from body-size
-relationships may therefore include interactions that are theoretically
-plausible under allometric assumptions but biologically impossible for
-the particular species involved. In other words, incorporating
-population dynamics and additional biological constraints does not
-necessarily mean that a model preserves the identity of ecologically
-possible interactions within a real community. This distinction matters
-because extinction pathways depend not simply on the number or
-distribution of links, but on which species interact and which
-alternative resources are available to particular consumers.
+Allometric network models offer a step towards greater biological
+realism by incorporating consumer--resource body-size relationships and
+associated assumptions about feeding interactions (Brose et al., 2006;
+Petchey et al., 2008) while still constraining the link distribution.
+However, body size is only one component of trophic feasibility. Species
+also differ in their feeding strategies, habitat requirements,
+functional morphology and other ecological characteristics that
+constrain which interactions are possible {[}REF{]}. Networks generated
+primarily from body-size relationships may therefore include
+interactions that are theoretically plausible under allometric
+assumptions but biologically impossible for the particular species
+involved. In other words, incorporating population dynamics and
+additional biological constraints does not necessarily mean that a model
+preserves the identity of ecologically possible interactions within a
+real community. This distinction matters because extinction pathways
+depend not simply on the number or distribution of links, but on which
+species interact and which alternative resources are available to
+particular consumers.
 
 The application of dynamic extinction models to networks retaining
 species-specific interaction identity remains limited, particularly in
@@ -561,7 +569,7 @@ extinction events, but interactions reconstructed from the fossil record
 are more appropriately understood as empirically constrained pools of
 potential trophic relationships than as complete representations of a
 single realised community (Dunhill et al., 2024; Fricke et al., 2022;
-Karapunar et al., 2026; Roopnarine, 2006; Roopnarine, 2017). Developing
+Karapunar et al., 2026; Roopnarine, 2017; Roopnarine, 2006). Developing
 approaches that translate these interaction pools into plausible,
 dynamically viable food webs could provide a means of moving beyond
 structural reconstructions towards mechanistic explanations of
@@ -934,6 +942,23 @@ standardised network-type estimated marginal means across
 community--scenario combinations, calculated Euclidean distances, and
 performed hierarchical clustering using Ward's \(D^2\) method.
 
+For predictive skill, we modelled TSS separately for species and links
+within each extinction type and scenario, with network type as a fixed
+effect and the community-by-network block as a fixed effect. We assessed
+the network-type effect using joint tests and controlled the
+false-discovery rate across these tests with the Benjamini--Hochberg
+procedure; network-type pairwise comparisons used Tukey adjustment. To
+compare topological and dynamic extinction trajectories directly, we
+calculated paired differences
+(\(\Delta\mathrm{TSS}=\mathrm{TSS}_{\mathrm{topological}}-\mathrm{TSS}_{\mathrm{dynamic}}\))
+for each community, network, scenario, and TSS component, retaining only
+pairs with finite scores. For each component, we modelled
+\(\Delta\mathrm{TSS}\) as a function of network type, scenario, their
+interaction, and the community-by-network block. We tested the
+network-type and interaction effects, adjusting p-values across the two
+TSS components with Benjamini--Hochberg, and used Tukey-adjusted
+network-type contrasts within each scenario.
+
 \subsection{Software}\label{software}
 
 Network construction and extinction simulations were run in Julia
@@ -1151,6 +1176,42 @@ reconstruction approaches: as fewer interactions are retained, the
 ecological assumptions used to determine which interactions remain have
 greater scope to shape the resulting network.
 
+\subsubsection{Predictive skill differs between species and
+links}\label{predictive-skill-differs-between-species-and-links}
+
+Across extinction-type-by-scenario group means, link-level TSS ranged
+from 0.55 to 0.70, whereas species-level TSS ranged from 0.02 to 0.43.
+The mean topological-minus-dynamic difference across
+network-type-by-scenario estimated marginal means was close to zero for
+links (\(\Delta\mathrm{TSS}=0.006\)), but negative for species
+(\(\Delta\mathrm{TSS}=-0.036\)), indicating that dynamic trajectories
+generally had higher species-level predictive skill. This species-level
+difference was negative in eight of ten scenarios, with the largest
+average dynamic advantage under random basal removal
+(\(\Delta\mathrm{TSS}=-0.095\)); body-mass-high removal showed the
+reverse pattern (\(\Delta\mathrm{TSS}=0.059\)). Network type and its
+interaction with scenario affected both components (all
+Benjamini--Hochberg-adjusted \(p<0.001\)), with a larger interaction
+statistic for species than links (species: \(F_{54,12351}=26.21\);
+links: \(F_{54,12089}=2.57\)).
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/tss_topological_minus_dynamic.png}}
+
+}
+
+\caption{\label{fig-tss}\textbf{Topological-minus-dynamic differences in
+predictive skill.} Estimated marginal mean differences in TSS for (A)
+species and (B) links across scenarios and network types. Negative
+values indicate higher TSS for dynamic extinction trajectories. Error
+bars show nominal 95\% confidence intervals; faded estimates have
+intervals that include zero.}
+
+\end{figure}%
+
 \section{Conclusions}\label{conclusions}
 
 Reconstructing realised food webs from regional interaction pools
@@ -1186,6 +1247,14 @@ revealed differences among networks that were not apparent from topology
 alone, demonstrating that networks generated from the same empirical
 interaction pool can exhibit different dynamical behaviour depending on
 the assumptions used to realise that pool.
+
+Predictive-skill results further show that agreement depends on what is
+being predicted: TSS was generally higher for links than for species,
+while the topological--dynamic difference averaged near zero for links
+but favoured dynamic trajectories for species in most scenarios. This
+reinforces the need to validate species and interaction predictions
+separately, since a single overall measure of predictive skill would
+obscure these scenario-dependent differences.
 
 These findings highlight an important challenge for the growing use of
 dynamic food web models to move beyond describing network structure
@@ -1234,7 +1303,7 @@ communities respond to environmental change.
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
 
-\phantomsection\label{refs}
+\protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
 \bibitem[\citeproctext]{ref-bezansonJuliaFreshApproach2017}
 Bezanson, J., Edelman, A., Karpinski, S., \& Shah, V. (2017). Julia: {A
@@ -1316,15 +1385,15 @@ R Core Team. (2024). \emph{R: {A Language} and {Environment} for
 {Statistical Computing}} {[}Computer software{]}. R Foundation for
 Statistical Computing. \url{https://www.r-project.org/}
 
-\bibitem[\citeproctext]{ref-roopnarineExtinctionCascadesCatastrophe2006}
-Roopnarine, P. D. (2006). Extinction {Cascades} and {Catastrophe} in
-{Ancient Food Webs}. \emph{Paleobiology}, \emph{32}(1), 1--19.
-\url{https://www.jstor.org/stable/4096814}
-
 \bibitem[\citeproctext]{ref-roopnarineEcologicalModellingPaleocommunity2017}
 Roopnarine, P. D. (2017). Ecological {Modelling} of {Paleocommunity Food
 Webs}. In \emph{Conservation {Paleobiology}: {Using} the {Past} to
 {Manage} for the {Future}} (pp. 201--226). University of Chicago Press.
+
+\bibitem[\citeproctext]{ref-roopnarineExtinctionCascadesCatastrophe2006}
+Roopnarine, P. D. (2006). Extinction {Cascades} and {Catastrophe} in
+{Ancient Food Webs}. \emph{Paleobiology}, \emph{32}(1), 1--19.
+\url{https://www.jstor.org/stable/4096814}
 
 \bibitem[\citeproctext]{ref-shawFrameworkReconstructingAncient2024}
 Shaw, J. O., Dunhill, A. M., Beckerman, A. P., Dunne, J. A., \& Hull, P.
