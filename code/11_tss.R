@@ -213,18 +213,21 @@ ggplot(tss %>%
                                            "topo_realised"))) +
   geom_hline(yintercept = c(0.5, -0.5),
              linetype = "dashed",
-             colour = minni_wheat) +
+             colour = minni_white) +
   geom_hline(yintercept = 0,
              colour = minni_tan) +
   geom_boxplot(aes(x = label,
                    y = tss_score,
-                   colour = extinction_type)) +
-  scale_colour_manual(values = extinction_pal,
+                   fill = extinction_type),
+               colour = minni_black,
+               outliers = FALSE) +
+  scale_fill_manual(values = extinction_pal,
                       labels = c("Topological", "Dynamic")) +
   scale_x_discrete(labels = net_type_dict) +
   facet_grid(rows = vars(tss_cat)) +
   labs(x = "Network type",
-       y = "TSS score")  +
+       y = "TSS score",
+       fill = "Extinction scenario")  +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggsave(
@@ -242,7 +245,7 @@ ggplot(tss %>%
                                            "topo_realised"))) +
   geom_hline(yintercept = c(0.5, -0.5),
              linetype = "dashed",
-             colour = minni_wheat) +
+             colour = minni_white) +
   geom_hline(yintercept = 0,
              colour = minni_tan) +
   geom_boxplot(aes(x = label,
@@ -279,8 +282,8 @@ tss %>%
   facet_grid(cols = vars(tss_cat),
              rows = vars(extinction_type)) +
   scale_fill_gradient(
-    high = "#046A38",
-    low = minni_wheat) +
+    high = "#028540",
+    low = minni_white) +
   scale_y_discrete(labels = net_type_dict) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
