@@ -273,21 +273,24 @@ p_lollipop_collapsed <-
   glow_up(net_group = assign_net_group(net_type)) %>%
   squad_up(extinction, community, scenario, net_id, time_pnt) %>%
   glow_up(net_type = factor(net_type, levels = net_levs),
-          extinction = paste0(extinction, "_", time_pnt)) %>%
+          extinction = factor(paste0(extinction, "_", time_pnt),
+                              levels = c("dyn_realised", "topo_realised"))) %>%
   slay(net_type) %>%
   disband() %>%
   ggplot(aes(x = net_type, 
              y = value,
              fill = extinction)) +
-  geom_boxplot(outliers = FALSE,
-               colour = minni_black) +
+  geom_boxplot(colour = minni_black,
+               outliers = FALSE) +
   scale_fill_manual(values = extinction_pal,
-                      labels = c("Dynamic", "Topological")) +
+                    labels = c("Dynamic", "Topological")) +
   scale_x_discrete(labels = net_type_dict) +
   labs(x = NULL,
        y = expression(Robustness~(R[50])),
        fill = "Extinction scenario") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+p_lollipop_collapsed
 
 ggsave(
   "../figures/robustnessTopoVDynamic.png",
