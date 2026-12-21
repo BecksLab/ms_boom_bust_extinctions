@@ -130,7 +130,7 @@ robustness_interaction_text <- format_f_test(
 
 # Introduction
 
-Understanding how species loss propagates through ecological communities is a central challenge in ecology. The extinction of a species can have consequences that extend beyond the direct loss of that species, triggering cascading extinction events as the species dependent on it through ecological interactions may also decline or disappear. These secondary extinctions can generate cascading losses of biodiversity, alter community composition, and disrupt ecosystem functioning. Predicting the consequences of species loss therefore requires understanding not only which species are initially threatened, but also how their removal affects the persistence of other species within the community. Food web models provide a framework for investigating these processes by representing feeding relationships among species and simulating the consequences of species removal. In this context, the robustness of a community describes the capacity of the system to withstand species loss before substantial secondary extinctions occur [@curtsdotterRobustnessSecondaryExtinctions2011].
+Understanding how species loss propagates through ecological communities is a central challenge in ecology. The extinction of a species can have consequences that extend beyond the direct loss of that species, triggering cascading extinction events as the species dependent on it through ecological interactions also decline or disappear. These secondary extinctions can generate cascading losses of biodiversity, alter community composition, and disrupt ecosystem functioning. Predicting the consequences of species loss therefore requires understanding not only which species are initially threatened, but also how their removal affects the persistence of other species within the community. Food webs provide a framework for investigating these processes by representing feeding relationships among species and simulating the consequences of species removal. In this context, the robustness of a community describes the capacity of the system to withstand species loss before substantial secondary extinctions occur [@curtsdotterRobustnessSecondaryExtinctions2011].
 
 Secondary extinction simulations generally involve two components. A primary extinction sequence, which determines the order in which species are initially removed, and secondary extinctions, which determines when the loss of a species or its interactions causes other species to become extinct. Primary extinction sequences can represent different pressures, such as the the loss of species due to environmental stress or selective harvesting. Secondary extinction rules then determine how the remaining community responds. In topological approaches, these rules are based on network structure where species are considered extinct when they lose the trophic connections required to persist, typically all of their resources. These approaches provide a tractable way to investigate how network structure influences extinction cascades, but they do not explicitly represent the processes governing species persistence. In particular, they cannot account for changes in population biomass, rates of resource consumption, indirect interactions such as apparent or emerging competition, or the adaptive potential for species to persist despite changes in their interactions.
 
@@ -176,7 +176,7 @@ We treat downsampling as an assumption on the process of ecological realisation 
 
 The original niche model from @Williams2000Simple assumes that realised interactions represent the core of a consumer's trophic niche, and that these diets can be arranged along a single niche axis. In order to create a downsampling approach that mimics this we infer a latent trophic axis directly from the metaweb using Singular Value Decomposition (SVD). It has been shown that the latent spaces described by the left and right singular vectors are closely aligned with the generality and vulnerability of species [@strydomFoodWebReconstruction2022a] and so the SVD composition should retain the dietary signal of the species. This is done as follows:
 
-Let $A$ denote the $S \times S$ adjacency matrix of the metaweb, where $A_{ij}=1$ if consumer $i$ feeds on resource $j$. We compute its singular value decomposition,
+Let $A$ denote the $m \times n$ adjacency matrix of the metaweb (where $\mathbf{A}{m,n}\in\mathbb{B}$ with 1 indicating predation and a 0 the absence thereof). We can compute the singular value decomposition of $A$,
 
 $$
 A = U \Sigma V^\top
@@ -202,7 +202,7 @@ $$
 \mu_i = \frac{1}{k_i}\sum_{j \in R_i} x_j
 $$
 
-where $R_i$ is the set of resources consumed by species $i$, and $k_i$ is its trophic breadth (generality). Niche breadth is estimated as the standard deviation of prey positions,
+where $R_i$ is the set of resources consumed by species $i$, and $k_i$ is its trophic breadth. Niche breadth is estimated as the standard deviation of prey positions,
 
 $$
 \sigma_i = \max\left(sd(x_j),\,0.1\right)
