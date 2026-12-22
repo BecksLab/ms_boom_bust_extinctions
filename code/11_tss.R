@@ -210,7 +210,10 @@ ggsave(
 ggplot(tss %>%
          glow_up(extinction_type = if_else(extinction_type == "dynamic",
                                            "dyn_realised",
-                                           "topo_realised"))) +
+                                           "topo_realised"),
+                 tss_cat = if_else(tss_cat == "tss_link",
+                                   "Link",
+                                   "Node"))) +
   geom_hline(yintercept = c(0.5, -0.5),
              linetype = "dashed",
              colour = minni_white) +
@@ -224,7 +227,7 @@ ggplot(tss %>%
   scale_fill_manual(values = extinction_pal,
                       labels = c("Topological", "Dynamic")) +
   scale_x_discrete(labels = net_type_dict) +
-  facet_grid(rows = vars(tss_cat)) +
+  facet_grid(cols = vars(tss_cat)) +
   labs(x = "Network type",
        y = "TSS score",
        fill = "Extinction scenario")  +
@@ -233,7 +236,7 @@ ggplot(tss %>%
 ggsave(
   "../figures/tss.png",
   width = 5000,
-  height = 5000,
+  height = 2500,
   units = "px",
   dpi = 500
 )
@@ -250,19 +253,30 @@ ggplot(tss %>%
              colour = minni_tan) +
   geom_boxplot(aes(x = label,
                    y = tss_score,
-                   colour = extinction_type)) +
+                   fill = extinction_type),
+               colour = minni_black) +
   facet_grid(cols = vars(tss_cat),
              rows = vars(scenario))  +
   scale_x_discrete(labels = net_type_dict) +
   labs(x = "Network type",
        y = "TSS score")  +
-  scale_colour_manual(values = extinction_pal,
+  scale_fill_manual(values = extinction_pal,
                       labels = c("Dynamic", "Topological")) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+ggsave(
+  "../figures/tss_scenario.png",
+  width = 5000,
+  height = 10000,
+  units = "px",
+  dpi = 500
+)
 
 
 # Rank network types by mean and maximum TSS within each extinction type,
 # metric, and scenario. Rank 1 is the lowest score.
+library(ggbump)
+
 tss %>%
   glow_up(extinction_type = if_else(extinction_type == "dynamic",
                                     "dyn_realised",
@@ -274,8 +288,28 @@ tss %>%
   glow_up(mean_rank = rank(mean_tss,
                            ties = "min"),
           max_rank = rank(max_tss,
-                          ties = "min")) %>%
-  ggplot() +
+                          ties = "min"),
+          scenario = as.factor(scenario),
+          numeric_scenario = as.numeric(scenario)) %>%
+  disband() %>%
+  ggplot(aes(x = numeric_scenario,
+             y = mean_tss,
+             colour = label)) +
+  geom_bump(size = 1,
+            alpha = 0.8) +
+  geom_point(aes(shape = label),
+             size = 4,
+             alpha = 0.8) +
+  scale_colour_manual(values = net_type_col_pal,
+                      labels = net_type_dict) +
+  scale_shape_manual(values = c(19, 17, 17, 17, 17, 18, 15),
+                     labels = net_type_dict) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  facet_grid(cols = vars(tss_cat),
+             rows = vars(extinction_type)) +
+  scale_x_discrete(labels = scenario)
+  
+  
   geom_tile(aes(x = scenario,
                 y = label,
                 fill = max_rank)) +
