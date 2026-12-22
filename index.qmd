@@ -176,7 +176,7 @@ We treat downsampling as an assumption on the process of ecological realisation 
 
 The original niche model from @Williams2000Simple assumes that realised interactions represent the core of a consumer's trophic niche, and that these diets can be arranged along a single niche axis. In order to create a downsampling approach that mimics this we infer a latent trophic axis directly from the metaweb using Singular Value Decomposition (SVD). It has been shown that the latent spaces described by the left and right singular vectors are closely aligned with the generality and vulnerability of species [@strydomFoodWebReconstruction2022a] and so the SVD composition should retain the dietary signal of the species. This is done as follows:
 
-Let $A$ denote the $m \times n$ adjacency matrix of the metaweb (where $\mathbf{A}{m,n}\in\mathbb{B}$ with 1 indicating predation and a 0 the absence thereof). We can compute the singular value decomposition of $A$,
+Let $A$ denote the $S \times S$ adjacency matrix of the metaweb (where $\mathbf{A}{S,S}\in\mathbb{B}$ with 1 indicating predation and a 0 the absence thereof). We can compute the singular value decomposition of $A$,
 
 $$
 A = U \Sigma V^\top
