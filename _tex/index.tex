@@ -300,7 +300,7 @@ University of Leeds, Leeds, UK, LS2 9JT%
   \vskip 1em}
 \makeatother
 
-\date{2026-12-18}
+\date{2026-12-22}
 
 \usepackage[nolists,noheads,markers]{endfloat}
 
@@ -383,13 +383,13 @@ Understanding how species loss propagates through ecological communities
 is a central challenge in ecology. The extinction of a species can have
 consequences that extend beyond the direct loss of that species,
 triggering cascading extinction events as the species dependent on it
-through ecological interactions may also decline or disappear. These
+through ecological interactions also decline or disappear. These
 secondary extinctions can generate cascading losses of biodiversity,
 alter community composition, and disrupt ecosystem functioning.
 Predicting the consequences of species loss therefore requires
 understanding not only which species are initially threatened, but also
 how their removal affects the persistence of other species within the
-community. Food web models provide a framework for investigating these
+community. Food webs provide a framework for investigating these
 processes by representing feeding relationships among species and
 simulating the consequences of species removal. In this context, the
 robustness of a community describes the capacity of the system to
@@ -688,9 +688,10 @@ generality and vulnerability of species (Strydom et al., 2022) and so
 the SVD composition should retain the dietary signal of the species.
 This is done as follows:
 
-Let \(A\) denote the \(S \times S\) adjacency matrix of the metaweb,
-where \(A_{ij}=1\) if consumer \(i\) feeds on resource \(j\). We compute
-its singular value decomposition,
+Let \(A\) denote the \(S \times S\) adjacency matrix of the metaweb
+(where \(\mathbf{A}{S,S}\in\mathbb{B}\) with 1 indicating predation and
+a 0 the absence thereof). We can compute the singular value
+decomposition of \(A\),
 
 \[
 A = U \Sigma V^\top
@@ -724,8 +725,8 @@ For each consumer \(i\), the centroid of its realised niche is
 \]
 
 where \(R_i\) is the set of resources consumed by species \(i\), and
-\(k_i\) is its trophic breadth (generality). Niche breadth is estimated
-as the standard deviation of prey positions,
+\(k_i\) is its trophic breadth. Niche breadth is estimated as the
+standard deviation of prey positions,
 
 \[
 \sigma_i = \max\left(sd(x_j),\,0.1\right)
